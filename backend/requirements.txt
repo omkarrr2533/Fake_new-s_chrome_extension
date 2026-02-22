@@ -1,0 +1,76 @@
+# ═══════════════════════════════════════════════════════════════
+# SatyaCheck Backend — Python Dependencies
+# सत्य की जाँच | India's AI Fake News Detector
+# Install with: pip install -r requirements.txt
+# ═══════════════════════════════════════════════════════════════
+
+# ── Web Framework ────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+# ── Settings / Config ────────────────────────────────────────
+pydantic==2.7.1
+pydantic-settings==2.3.1
+python-dotenv==1.0.1
+
+# ── NLP / Transformers (Layer 1) ─────────────────────────────
+transformers==4.41.2
+torch==2.3.1
+tokenizers==0.19.1
+sentencepiece==0.2.0
+accelerate==0.30.1
+
+# ── Computer Vision (Layer 2) ────────────────────────────────
+tensorflow==2.16.1
+keras==3.3.3
+Pillow==10.3.0
+opencv-python-headless==4.10.0.82
+numpy==1.26.4
+
+# ── SHAP / XAI (Layer 4) ─────────────────────────────────────
+shap==0.45.1
+scipy==1.13.1
+
+# ── Domain / WHOIS Intelligence (Layer 3) ───────────────────
+python-whois==0.9.4
+httpx==0.27.0
+aiohttp==3.9.5
+dnspython==2.6.1
+
+# ── Image Forensics (Layer 2) ────────────────────────────────
+piexif==1.1.3
+imagehash==4.3.1
+
+# ── Redis Cache ──────────────────────────────────────────────
+redis==5.0.6
+aioredis==2.0.1
+
+# ── HTTP / Scraping ──────────────────────────────────────────
+beautifulsoup4==4.12.3
+lxml==5.2.2
+requests==2.32.3
+
+# ── Utilities ────────────────────────────────────────────────
+loguru==0.7.2
+orjson==3.10.3
+cachetools==5.3.3
+python-dateutil==2.9.0
+tldextract==5.1.2
+
+# ── Layer 5: Citation Network ─────────────────────────────
+feedparser==6.0.11
+
+# ── Layer 6: Indian Languages (MuRIL) ────────────────────
+langdetect==1.0.9
+# MuRIL model loaded via HuggingFace Transformers:
+# google/muril-base-cased — 17 Indian languages
+
+# ── Layer 7: Continuous Learning ─────────────────────────
+# No additional dependencies — uses existing Redis + Transformers
+# For training pipeline (run separately):
+# datasets==2.19.1        ← HuggingFace Datasets (LIAR, FakeNewsNet)
+# scikit-learn==1.5.0     ← Metrics + evaluation
+# pandas==2.2.2           ← Data manipulation
+# matplotlib==3.9.0       ← Benchmark charts
+# seaborn==0.13.2         ← Visualisation
