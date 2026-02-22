@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "SatyaCheck — Fake News Detector",
+  "short_name": "SatyaCheck",
+  "version": "2.1.0",
+  "description": "सत्य की जाँच — India's AI Fake News Detector. 7-layer AI verification pipeline. Instantly check if any news article is real or fake.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://localhost:8000/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "SatyaCheck — Check This News",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["*.png", "*.svg", "*.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
