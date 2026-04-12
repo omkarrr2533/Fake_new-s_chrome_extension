@@ -55,7 +55,7 @@ export function getRiskDescription(risk: string): string {
     case 'TRUSTWORTHY': return 'This news appears to be genuine and safe to read and share.';
     case 'BE CAREFUL': return 'Some parts of this news are unverified. Read with caution before sharing.';
     case 'MISLEADING': return 'This news is likely misleading. The headline may not match the actual story.';
-    case 'FAKE NEWS': return 'This is almost certainly fake news. Do not share this article.';
+    case 'FAKE NEWS': return 'This is almost certainly fake news. Do not share this article anywhere.';
     default: return '';
   }
 }
